@@ -1,0 +1,43 @@
+# 12/14 코어디웹 아이폰 앱: 서명 없이 시뮬레이터용으로 빌드해 컴파일 확인 + Appetize 등 화면 확인용 .app 압축을 남긴다.
+name: iOS build (simulator)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'app-shell/**', 'capacitor.config.ts', 'package.json', 'package-lock.json', '.github/workflows/ios-sim.yml']
+concurrency:
+  group: ios-sim
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Select latest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+      - run: npm ci --no-audit --no-fund
+      - run: npx cap sync ios
+      - name: Build for simulator (no signing)
+        working-directory: ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 200
+      - name: Zip .app
+        run: |
+          cd ios/App/build/Build/Products/Debug-iphonesimulator
+          ditto -c -k --sequesterRsrc --keepParent App.app "$GITHUB_WORKSPACE/CoreDWeb-sim.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CoreDWeb-simulator-app
+          path: CoreDWeb-sim.zip
+          retention-days: 14

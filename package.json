@@ -1,0 +1,24 @@
+{
+  "name": "coredweb-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "코어디웹 안드로이드 앱 (Capacitor 셸 — coredweb.com/app/을 띄운다)",
+  "scripts": {
+    "sync": "cap sync android",
+    "apk:debug": "cd android && gradlew.bat assembleDebug",
+    "aab:release": "cd android && gradlew.bat bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/browser": "^8.0.5",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
+    "typescript": "^7.0.2"
+  }
+}

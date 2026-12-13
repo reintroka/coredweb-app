@@ -1,0 +1,19 @@
+# 12/14 공개 저장소(아이폰 빌드용)에는 아이폰에 필요한 것만 올린다.
+# 안드로이드(서명키 keystore.properties 포함)·스토어 자료·디자인 원본은 이 PC에만 둔다.
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/package.json
+!/package-lock.json
+!/capacitor.config.ts
+!/app-shell/
+!/ios/
+/ios/App/App/public/
+/ios/App/App/capacitor.config.json
+/ios/App/App/config.xml
+/ios/App/build/
+/ios/App/CapApp-SPM/.build/
+xcuserdata/
+*.xcuserstate
+.DS_Store

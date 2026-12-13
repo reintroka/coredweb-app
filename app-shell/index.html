@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>코어디웹</title>
+<!-- 사이트(coredweb.com/app/)를 못 불러왔을 때 Capacitor가 띄우는 화면(server.errorPath). 순수 HTML/JS. -->
+<style>
+  :root { --bg:#0a0908; --ink:#f3ede2; --dim:#a49c8d; --gold:#c9a46a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { background:radial-gradient(110% 60% at 50% 30%, #241d15 0%, #100e0b 55%, #060504 100%); color:var(--ink);
+    font-family:-apple-system,'Pretendard','Noto Sans KR',sans-serif; display:flex; align-items:center; justify-content:center;
+    padding:max(24px, env(safe-area-inset-top)) 28px max(24px, env(safe-area-inset-bottom)); overflow:hidden; -webkit-tap-highlight-color:transparent; }
+  .stage { width:100%; max-width:340px; text-align:center; animation:rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .mark { width:84px; margin:0 auto 26px; display:block; filter:drop-shadow(0 10px 24px rgba(217,180,111,.25)); }
+  .rule { width:44px; height:1px; margin:0 auto 24px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+  h1 { font-size:20px; font-weight:700; letter-spacing:-.02em; margin-bottom:10px; }
+  p { font-size:14px; line-height:1.75; color:var(--dim); margin-bottom:34px; word-break:keep-all; }
+  button { font:700 15px/1 inherit; color:#1a140c; background:linear-gradient(160deg,#f6e3b4,#dcb876 45%,#b98a45); border:0; border-radius:16px;
+    padding:17px 40px; min-width:210px; box-shadow:0 14px 30px -12px rgba(220,184,118,.55); transition:transform .15s ease, opacity .2s; }
+  button:active { transform:scale(.97); } button[disabled] { opacity:.5; }
+  .status { margin-top:16px; font-size:12px; color:#7d7566; min-height:18px; }
+  @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <img class="mark" src="mark.png" alt="코어디웹" />
+    <div class="rule"></div>
+    <h1>잠시 연결이 끊어졌어요</h1>
+    <p>인터넷 연결을 확인한 뒤 다시 시도해 주세요.<br />연결되면 자동으로 이어집니다.</p>
+    <button type="button" id="retry">다시 연결하기</button>
+    <div class="status" id="status" aria-live="polite"></div>
+  </main>
+  <script>
+    (function () {
+      var SITE = 'https://coredweb.com/app/';
+      var btn = document.getElementById('retry'), status = document.getElementById('status'), busy = false;
+      function tryReconnect() {
+        if (busy) return;
+        busy = true; btn.disabled = true; status.textContent = '연결하는 중…';
+        fetch('https://coredweb.com/robots.txt', { cache: 'no-store', mode: 'no-cors' })
+          .then(function () { window.location.replace(SITE); })
+          .catch(function () { status.textContent = '아직 연결되지 않았어요'; busy = false; btn.disabled = false; });
+      }
+      btn.addEventListener('click', tryReconnect);
+      window.addEventListener('online', tryReconnect);
+      setInterval(function () { if (navigator.onLine) tryReconnect(); }, 8000);
+    })();
+  </script>
+</body>
+</html>
