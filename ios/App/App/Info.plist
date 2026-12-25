@@ -76,5 +76,16 @@
 		<string>kakaoplus</string>
 		<string>kakaotalk</string>
 	</array>
+	<!-- 애드몹 아이폰 앱 ID(contact@coredweb.com, 2026-12-26). 없으면 실행 즉시 종료 -->
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-2570525274457129~5476264208</string>
+	<!-- 구글 광고 성과 측정용 SKAdNetwork ID. 추적 허용(ATT) 창은 띄우지 않는다. -->
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>cstr6suwn9.skadnetwork</string>
+		</dict>
+	</array>
 </dict>
 </plist>

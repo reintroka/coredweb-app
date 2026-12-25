@@ -14,6 +14,7 @@ class MainViewController: CAPBridgeViewController {
 
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
+        bridge?.registerPluginInstance(InlineAdPlugin())
         Self.shared = self
         bridge?.registerPluginInstance(CoreDNativePlugin())
         let night = UIColor(red: 10 / 255, green: 9 / 255, blue: 8 / 255, alpha: 1)
