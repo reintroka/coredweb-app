@@ -105,7 +105,7 @@ class InlineAdPlugin: CAPPlugin, CAPBridgedPlugin, NativeAdLoaderDelegate {
             self.readCommon(call)
             Self.read(call.getObject("rect"), hidden: call.getBool("hidden"), into: slot)
             if slot.holder == nil {
-                let holder = InlineAdHolder(card: InlineAdCard(ad: slot.ad, badge: badge), web: web)
+                let holder = InlineAdHolder(card: InlineAdCard(ad: slot.ad, badge: badge, size: slot.rect.size), web: web)
                 web.scrollView.addSubview(holder)
                 slot.holder = holder
                 self.watchScroll(web)
@@ -311,8 +311,8 @@ final class InlineAdCard: NativeAdView {
     private let advertiserLabel = UILabel()
     private let actionLabel = UILabel()
 
-    init(ad: NativeAd, badge: String) {
-        super.init(frame: .zero)
+    init(ad: NativeAd, badge: String, size: CGSize) {
+        super.init(frame: CGRect(origin: .zero, size: size))
 
         background.colors = [
             UIColor(red: 28 / 255, green: 24 / 255, blue: 20 / 255, alpha: 1).cgColor,
@@ -366,6 +366,9 @@ final class InlineAdCard: NativeAdView {
         if !advertiserLabel.isHidden { advertiserView = advertiserLabel }
         if !actionLabel.isHidden { callToActionView = actionLabel }
         media.mediaContent = ad.mediaContent
+        // 광고를 붙이는 순간 SDK가 자리와 크기를 검사하므로 먼저 배치를 끝낸다
+        setNeedsLayout()
+        layoutIfNeeded()
         nativeAd = ad
     }
 
