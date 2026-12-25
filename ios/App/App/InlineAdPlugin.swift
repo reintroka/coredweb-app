@@ -48,6 +48,10 @@ class InlineAdPlugin: CAPPlugin, CAPBridgedPlugin, NativeAdLoaderDelegate {
     private var loadingObserver: NSKeyValueObservation?
 
     override func load() {
+        // 추적 동의 창을 띄우지 않으므로 맞춤형 광고와 앱 자체 식별자를 끈다(앱스토어에 "추적 안 함"으로 신고, 2026-12-26 사장님 결정).
+        // 앱 전체 설정이라 보상형 광고에도 적용된다.
+        MobileAds.shared.requestConfiguration.publisherPrivacyPersonalizationState = .disabled
+        MobileAds.shared.requestConfiguration.setPublisherFirstPartyIDEnabled(false)
         DispatchQueue.main.async { [weak self] in
             guard let self = self, let web = self.bridge?.webView else { return }
             self.loadingObserver = web.observe(\.isLoading, options: [.old, .new]) { [weak self] _, change in
