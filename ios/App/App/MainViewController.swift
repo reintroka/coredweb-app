@@ -62,8 +62,20 @@ class MainViewController: CAPBridgeViewController {
             guard (change.newValue ?? 0) >= 1 else { return }
             DispatchQueue.main.async { self?.hideIntro() }
         }
-        // 인터넷이 느리거나 끊겨도 인트로에 갇히지 않게 한다
-        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in self?.hideIntro() }
+        // 인터넷이 느릴 때: 6초 뒤부터는 글자가 보이기 시작하면 걷고, 끊겨도 20초 넘게는 가리지 않는다
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in self?.hideIntroWhenReady() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) { [weak self] in self?.hideIntro() }
+    }
+
+    private func hideIntroWhenReady() {
+        guard intro != nil, let web = webView else { return }
+        web.evaluateJavaScript("document.readyState !== 'loading' && !!document.body && document.body.innerText.trim().length > 0") { [weak self] ready, _ in
+            if (ready as? Bool) == true {
+                self?.hideIntro()
+            } else {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.hideIntroWhenReady() }
+            }
+        }
     }
 
     private func hideIntro() {
