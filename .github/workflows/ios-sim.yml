@@ -50,6 +50,8 @@ jobs:
           xcrun simctl install "$D" "$APP"
           mkdir -p shots; sleep 15
           xcrun simctl io "$D" screenshot shots/0_home_screen.png
+          xcrun simctl io "$D" recordVideo --codec=h264 --force shots/intro.mp4 & REC=$!
+          sleep 3
           xcrun simctl launch "$D" "$BID"
           for t in 1 2 4 8 14; do sleep $((t==1?1:t/2)); xcrun simctl io "$D" screenshot "shots/a_$t.png"; done
           kill -INT $REC; wait $REC || true
