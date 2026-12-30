@@ -41,3 +41,21 @@ jobs:
           name: CoreDWeb-simulator-app
           path: CoreDWeb-sim.zip
           retention-days: 14
+      - name: Run in simulator and take screenshots
+        run: |
+          D=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$D" && xcrun simctl bootstatus "$D" -b > /dev/null
+          APP=ios/App/build/Build/Products/Debug-iphonesimulator/App.app
+          BID=$(plutil -extract CFBundleIdentifier raw "$APP/Info.plist")
+          xcrun simctl install "$D" "$APP"
+          mkdir -p shots; sleep 15
+          xcrun simctl io "$D" screenshot shots/0_home_screen.png
+          xcrun simctl launch "$D" "$BID"
+          for t in 1 2 4 8 14; do sleep $((t==1?1:t/2)); xcrun simctl io "$D" screenshot "shots/a_$t.png"; done
+          xcrun simctl terminate "$D" "$BID"; sleep 2; xcrun simctl launch "$D" "$BID"; sleep 12
+          xcrun simctl io "$D" screenshot shots/b_second.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+          retention-days: 14
