@@ -305,8 +305,8 @@ final class InlineAdHolder: UIView, UIGestureRecognizerDelegate {
 /// 광고 카드(높이 144): [왼쪽] 그림 120×120(구글 최소 크기) / [오른쪽] [광고] 표시 · 제목 2줄 · 광고주 · 행동 버튼.
 /// AdChoices 아이콘은 SDK가 오른쪽 위에 붙인다 — 가려지지 않게 카드를 모서리로 잘라내지 않는다.
 final class InlineAdCard: NativeAdView {
-    private static let gold = UIColor(red: 232 / 255, green: 194 / 255, blue: 122 / 255, alpha: 1)
-    private static let goldLine = UIColor(red: 201 / 255, green: 164 / 255, blue: 106 / 255, alpha: 0.35)
+    private static let gold = UIColor(red: 236 / 255, green: 238 / 255, blue: 240 / 255, alpha: 1)
+    private static let goldLine = UIColor(red: 255 / 255, green: 255 / 255, blue: 255 / 255, alpha: 0.2)
 
     private let background = CAGradientLayer()
     private let media = MediaView()
@@ -319,8 +319,8 @@ final class InlineAdCard: NativeAdView {
         super.init(frame: CGRect(origin: .zero, size: size))
 
         background.colors = [
-            UIColor(red: 28 / 255, green: 24 / 255, blue: 20 / 255, alpha: 1).cgColor,
-            UIColor(red: 15 / 255, green: 13 / 255, blue: 11 / 255, alpha: 1).cgColor
+            UIColor(red: 23 / 255, green: 25 / 255, blue: 28 / 255, alpha: 1).cgColor,
+            UIColor(red: 15 / 255, green: 17 / 255, blue: 19 / 255, alpha: 1).cgColor
         ]
         background.startPoint = .zero
         background.endPoint = CGPoint(x: 1, y: 1)
@@ -330,13 +330,13 @@ final class InlineAdCard: NativeAdView {
         layer.insertSublayer(background, at: 0)
 
         media.contentMode = .scaleAspectFit
-        media.backgroundColor = UIColor(red: 11 / 255, green: 10 / 255, blue: 13 / 255, alpha: 1)
+        media.backgroundColor = UIColor(red: 11 / 255, green: 12 / 255, blue: 14 / 255, alpha: 1)
         media.layer.cornerRadius = 12
         media.clipsToBounds = true
 
         badgeLabel.text = badge
         badgeLabel.font = .boldSystemFont(ofSize: 11)
-        badgeLabel.textColor = UIColor(red: 26 / 255, green: 20 / 255, blue: 12 / 255, alpha: 1)
+        badgeLabel.textColor = UIColor(red: 11 / 255, green: 12 / 255, blue: 14 / 255, alpha: 1)
         badgeLabel.backgroundColor = Self.gold
         badgeLabel.textAlignment = .center
         badgeLabel.layer.cornerRadius = 4
@@ -344,19 +344,19 @@ final class InlineAdCard: NativeAdView {
 
         headlineLabel.text = ad.headline
         headlineLabel.font = .boldSystemFont(ofSize: 14)
-        headlineLabel.textColor = UIColor(red: 243 / 255, green: 237 / 255, blue: 226 / 255, alpha: 1)
+        headlineLabel.textColor = UIColor(red: 236 / 255, green: 238 / 255, blue: 240 / 255, alpha: 1)
         headlineLabel.numberOfLines = 2
 
         advertiserLabel.text = ad.advertiser
         advertiserLabel.font = .systemFont(ofSize: 12)
-        advertiserLabel.textColor = UIColor(red: 154 / 255, green: 146 / 255, blue: 132 / 255, alpha: 1)
+        advertiserLabel.textColor = UIColor(red: 155 / 255, green: 161 / 255, blue: 168 / 255, alpha: 1)
         advertiserLabel.isHidden = ad.advertiser == nil
 
         actionLabel.text = ad.callToAction
         actionLabel.font = .boldSystemFont(ofSize: 12)
         actionLabel.textColor = Self.gold
         actionLabel.textAlignment = .center
-        actionLabel.backgroundColor = UIColor(red: 201 / 255, green: 164 / 255, blue: 106 / 255, alpha: 0.08)
+        actionLabel.backgroundColor = UIColor(red: 255 / 255, green: 255 / 255, blue: 255 / 255, alpha: 0.08)
         actionLabel.layer.cornerRadius = 10
         actionLabel.layer.borderWidth = 1
         actionLabel.layer.borderColor = Self.gold.cgColor

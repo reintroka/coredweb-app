@@ -17,7 +17,7 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(InlineAdPlugin())
         Self.shared = self
         bridge?.registerPluginInstance(CoreDNativePlugin())
-        let night = UIColor(red: 10 / 255, green: 9 / 255, blue: 8 / 255, alpha: 1)
+        let night = UIColor(red: 11 / 255, green: 12 / 255, blue: 14 / 255, alpha: 1)
         view.backgroundColor = night
         guard let web = webView else { return }
         // 사이트가 상단 안전 영역(노치·상태바)을 처리하지 않는 쪽이 많다 → 안드로이드처럼 웹뷰를 상태바 아래에 둔다.
@@ -38,7 +38,7 @@ class MainViewController: CAPBridgeViewController {
         web.backgroundColor = night
         web.scrollView.backgroundColor = night
         web.allowsBackForwardNavigationGestures = true
-        refresher.tintColor = UIColor(red: 201 / 255, green: 164 / 255, blue: 106 / 255, alpha: 1)
+        refresher.tintColor = UIColor(red: 155 / 255, green: 161 / 255, blue: 168 / 255, alpha: 1)
         refresher.addTarget(self, action: #selector(pullToRefresh), for: .valueChanged)
         web.scrollView.refreshControl = refresher
         if let url = Self.pendingURL {

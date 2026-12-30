@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
   appName: '코어디웹',
   webDir: 'app-shell',
   appendUserAgent: 'CoreDWebApp/1.0',
-  backgroundColor: '#0a0908',
+  backgroundColor: '#0b0c0e',
   server: {
     url: 'https://coredweb.com/app/',
     allowNavigation: ['coredweb.com', 'www.coredweb.com'],
@@ -31,7 +31,7 @@ const config: CapacitorConfig = {
       launchAutoHide: true,
       launchShowDuration: 0,
       launchFadeOutDuration: 0,
-      backgroundColor: '#0a0908',
+      backgroundColor: '#0b0c0e',
       showSpinner: false,
     },
     SystemBars: {
