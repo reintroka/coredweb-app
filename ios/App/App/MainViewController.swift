@@ -60,16 +60,16 @@ class MainViewController: CAPBridgeViewController {
         intro = cover
         loadWatch = web.observe(\.estimatedProgress, options: [.new]) { [weak self] _, change in
             guard (change.newValue ?? 0) >= 1 else { return }
-            DispatchQueue.main.async { self?.hideIntro() }
+            DispatchQueue.main.async { self?.hideIntroWhenReady() }
         }
-        // 인터넷이 느릴 때: 6초 뒤부터는 글자가 보이기 시작하면 걷고, 끊겨도 20초 넘게는 가리지 않는다
+        // 인터넷이 느릴 때: 6초 뒤부터는 화면이 실제로 그려지면 걷고, 끊겨도 25초 넘게는 가리지 않는다
         DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in self?.hideIntroWhenReady() }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 20) { [weak self] in self?.hideIntro() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 25) { [weak self] in self?.hideIntro() }
     }
 
     private func hideIntroWhenReady() {
         guard intro != nil, let web = webView else { return }
-        web.evaluateJavaScript("document.readyState !== 'loading' && !!document.body && document.body.innerText.trim().length > 0") { [weak self] ready, _ in
+        web.evaluateJavaScript("performance.getEntriesByName('first-contentful-paint').length > 0") { [weak self] ready, _ in
             if (ready as? Bool) == true {
                 self?.hideIntro()
             } else {
